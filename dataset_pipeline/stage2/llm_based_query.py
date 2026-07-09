@@ -29,7 +29,7 @@ def build_lookup_dict(list_of_dicts, key):
 def create_layer_prompt(anno_data):
     """Generate prompts for layered descriptions."""
     prompts = []
-    with open("../prompts/language-only-spatial-description-prompt.txt", "r") as file:
+    with open("../prompts/language-only-spatial-description-prompt.txt", "r", encoding="utf-8") as file:
         system_msg = file.read()
     for key, val in anno_data.items():
         query = "Context Type 1: Image Description\n"
@@ -49,7 +49,7 @@ def create_layer_prompt(anno_data):
 def create_comparative_prompt(anno_data):
     """Generate prompts for spatial relationships (between objects)."""
     prompts = []
-    with open("../prompts/language-only-comparative-qa-prompt.txt", "r") as f:
+    with open("../prompts/language-only-comparative-qa-prompt.txt", "r", encoding="utf-8") as f:
         system_msg = f.read()
     for key, val in anno_data.items():
         query = "\nDescription:\n" + val.get("description", "")
